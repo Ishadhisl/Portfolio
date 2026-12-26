@@ -108,7 +108,7 @@ backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 's
 
 /* ---------- Typing animation ---------- */
 const typingEl = $('#typing');
-const roles = ['System Administration Intern', 'Cloud Infrastructure Intern', 'Microsoft 365 & IT Support Intern', 'Automation & Python Developer'];
+const roles = ['IT Infrastructure', 'Software Development', 'System Administration', 'Full-Stack Web Development', 'Cloud Administration', 'Network Administration', 'Microsoft 365 & IT Support'];
 let roleIdx = 0, charIdx = 0, deleting = false;
 
 function type() {

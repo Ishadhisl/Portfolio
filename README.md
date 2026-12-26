@@ -1,6 +1,6 @@
 # Ishadhi Upeksha Paranage — Portfolio
 
-Personal portfolio website for **Ishadhi Upeksha Paranage**, final-year B.Sc. in Industrial Information Technology undergraduate at Uva Wellassa University of Sri Lanka, open to internships in **system administration, cloud infrastructure, Microsoft 365, IT support and software development**.
+Personal portfolio website for **Ishadhi Upeksha Paranage**, final-year B.Sc. in Industrial Information Technology undergraduate at Uva Wellassa University of Sri Lanka, open to internships in **IT infrastructure, system and cloud administration, networking, Microsoft 365, IT support and software development**.
 
 Live site: https://ishadhisl.github.io/Portfolio/
 
