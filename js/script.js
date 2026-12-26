@@ -308,8 +308,9 @@ const projects = {
         title: 'Smart Class Management System (SCMS)',
         meta: 'Group Project (team of 4) · Uva Wellassa University',
         contribution: [
-            'Contributed to system architecture (UML diagrams and system design).',
-            'Authored frontend specifications and project documentation.'
+            'Developed student management.',
+            'Developed teacher and subject management.',
+            'Developed the WhatsApp notification system for parents.'
         ],
         overview: 'An AI-powered, full-stack web platform built for Thusitha Academy to digitise daily tuition-class operations and tackle proxy attendance. Attendance is checked in three layers: a live QR scan, an AI headcount from CCTV images, and face verification only when the two counts do not match.',
         features: [
