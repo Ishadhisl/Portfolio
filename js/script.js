@@ -298,6 +298,8 @@ const projects = {
         diagrams: [{ title: 'How AdminKit works', svg: adminKitSvg }],
         note: 'Lab project built and tested in Hyper-V. Not for production use without further testing.',
         hideShots: true,
+        video: 'images/projects/adminkit/demo.mp4',
+        videoPoster: 'images/projects/adminkit/cover.webp',
         shotsDir: 'images/projects/adminkit',
         shots: [],
         captions: []
@@ -409,7 +411,7 @@ const projects = {
     },
     'research': {
         title: 'Explainable Cloud Task Failure Prediction',
-        meta: 'Final-Year Research Project (team of 4) · Uva Wellassa University · Proposal completed',
+        meta: 'Final-Year Research Project (team of 3) · Uva Wellassa University · Proposal completed',
         overview: 'A research proposal for an explainable framework that detects cloud task failures before they terminate and points to the resource behind each alert (CPU, memory, disk I/O or network), so administrators can see why a task is at risk. It is designed to be evaluated on historical Google Cluster trace data through a chronological streaming simulation.',
         problem: 'Most cloud failure prediction is reactive: a failure is flagged only after the task has ended, and the model cannot explain what went wrong. The result is wasted computation, delayed workloads and SLA violations.',
         approach: [
@@ -432,7 +434,7 @@ const projects = {
             ['Lab', 'AI, Data Intelligence and Computational Analytics Laboratory, Department of Computer Science and Informatics']
         ],
         links: [],
-        note: 'Research in progress. Group work with three teammates under academic supervision.',
+        note: 'Research in progress. Group work with two teammates under academic supervision.',
         hideShots: true,
         shotsDir: 'images/projects/research',
         shots: [],
