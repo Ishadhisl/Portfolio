@@ -1,0 +1,68 @@
+name: Update certificates
+
+# Drop a certificate PDF (or image) into the certificates-inbox/ folder and this does the rest:
+# it turns the PDF into an image, reads the title / issuer / date, creates the small thumbnail,
+# updates data/certificates.json + data/certificates.js and rebuilds the site.
+# It also runs when data/certificates.json is edited by hand, or manually from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'certificates-inbox/*'
+      - 'data/certificates.json'
+      - 'scripts/build-certificates.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-certificates
+  cancel-in-progress: false
+
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install PDF and image tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          npm install --no-save sharp
+
+      - name: Import new certificates and rebuild the list
+        run: node scripts/build-certificates.mjs
+
+      - name: Create missing thumbnails
+        run: node scripts/make-thumbs.mjs
+
+      - name: Refresh cache-busting versions
+        run: node scripts/stamp-assets.mjs
+
+      - name: Commit changes
+        id: commit
+        run: |
+          git add certificates-inbox images/certificates data/certificates.json data/certificates.js index.html 404.html
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: update certificates"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds"

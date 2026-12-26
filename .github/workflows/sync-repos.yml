@@ -1,10 +1,12 @@
 name: Sync GitHub projects
 
-# MANUAL ONLY: this never runs by itself. To use it, open the Actions tab, choose
-# "Sync GitHub projects" and click "Run workflow". It then lists my public repositories
-# tagged with the "portfolio" topic and saves them to data/repos.js, which the site shows
-# under "More from GitHub". If nothing changed, nothing is committed.
+# Runs by itself every day (and can also be started by hand: Actions tab > "Sync GitHub projects" > Run workflow).
+# It lists my public repositories tagged with the "portfolio" topic and saves them to data/repos.js, which the
+# site shows under "More from GitHub". So to show a new project: open the repo on GitHub, add the topic
+# "portfolio" (the gear next to "About"), and it appears on the site within a day. If nothing changed, nothing is committed.
 on:
+  schedule:
+    - cron: '17 3 * * *'   # every day at 03:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -30,13 +32,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Refresh cache-busting versions
+        run: node scripts/stamp-assets.mjs
+
       - name: Commit if the list changed
         id: commit
         run: |
-          if [ -n "$(git status --porcelain data/repos.js)" ]; then
+          git add data/repos.js index.html 404.html
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/repos.js
             git commit -m "chore: sync GitHub projects"
             git pull --rebase origin main
             git push origin HEAD:main

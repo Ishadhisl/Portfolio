@@ -108,7 +108,7 @@ backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 's
 
 /* ---------- Typing animation ---------- */
 const typingEl = $('#typing');
-const roles = ['Cloud Administration Intern', 'Hybrid Cloud Administrator', 'System Administrator', 'IT Undergraduate'];
+const roles = ['System Administration Intern', 'Cloud Infrastructure Intern', 'Microsoft 365 & IT Support Intern', 'Automation & Python Developer'];
 let roleIdx = 0, charIdx = 0, deleting = false;
 
 function type() {
@@ -139,17 +139,23 @@ const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons';
 // [name, devicon path or null, monogram shown when there is no logo]
 const skillGroups = [
     ['Cloud & Identity', 'bx-cloud', [
-        ['Microsoft Azure', 'azure/azure-original'], ['Entra ID', null, 'AD'], ['Entra Connect', null, 'EC'],
-        ['Microsoft 365', null, 'M365'], ['MFA', null, 'MFA'], ['Conditional Access', null, 'CA']]],
+        ['Microsoft Azure', 'azure/azure-original'], ['Oracle Cloud (OCI)', null, 'OCI'], ['Entra ID', null, 'EID'],
+        ['Entra Connect', null, 'EC'], ['Microsoft 365', null, 'M365'], ['MFA', null, 'MFA'], ['Conditional Access', null, 'CA']]],
     ['Systems & Virtualization', 'bx-server', [
         ['Windows Server', 'windows8/windows8-original'], ['Active Directory', null, 'AD'], ['Group Policy', null, 'GPO'],
-        ['WDS', null, 'WDS'], ['Hyper-V', null, 'HV'], ['Linux', 'linux/linux-original']]],
-    ['Networking & Security', 'bx-shield-quarter', [
-        ['DNS', null, 'DNS'], ['DHCP', null, 'DHCP'], ['TCP/IP', null, 'IP'],
-        ['VPN & Remote', null, 'VPN'], ['Proxy Control', null, 'PRX'], ['Endpoint Security', null, 'SEC']]],
-    ['Scripting & DevOps', 'bx-terminal', [
+        ['WDS', null, 'WDS'], ['Hyper-V', null, 'HV'], ['File Server Security', null, 'FS'], ['Backup & DR', null, 'DR'],
+        ['Linux', 'linux/linux-original']]],
+    ['Networking & Support', 'bx-shield-quarter', [
+        ['DNS', null, 'DNS'], ['DHCP', null, 'DHCP'], ['TCP/IP', null, 'IP'], ['IPv4 / IPv6', null, 'v6'],
+        ['Routing Basics', null, 'RT'], ['VPN & Remote', null, 'VPN'], ['IT Support', null, 'ITS'],
+        ['Proxy Control', null, 'PRX'], ['Endpoint Security', null, 'SEC']]],
+    ['Scripting & Automation', 'bx-terminal', [
         ['PowerShell', 'powershell/powershell-original'], ['Bash', 'bash/bash-original'], ['Python', 'python/python-original'],
-        ['Docker', 'docker/docker-original'], ['GitHub Actions', 'githubactions/githubactions-original'], ['Git', 'git/git-original'], ['GitHub', 'github/github-original']]]
+        ['Docker', 'docker/docker-original'], ['GitHub Actions', 'githubactions/githubactions-original'], ['Git', 'git/git-original'], ['GitHub', 'github/github-original']]],
+    ['Web & Data', 'bx-code-alt', [
+        ['Next.js', 'nextjs/nextjs-original'], ['React', 'react/react-original'], ['TypeScript', 'typescript/typescript-original'],
+        ['Node.js', 'nodejs/nodejs-original'], ['PostgreSQL', 'postgresql/postgresql-original'], ['Prisma', 'prisma/prisma-original'],
+        ['PHP', 'php/php-original'], ['MySQL', 'mysql/mysql-original'], ['Flask', 'flask/flask-original']]]
 ];
 const techTile = ([name, path, mono]) => path
     ? `<div class="tech"><img src="${DEVICON}/${path}.svg" alt="${esc(name)} logo" loading="lazy" onerror="this.remove()"><span>${esc(name)}</span></div>`
@@ -220,17 +226,16 @@ function archSvg(w, h, label, build) {
 }
 
 const smartSystemSvg = archSvg(640, 450,
-    'Smart Class Management System architecture: users use a React web app on Vercel, which talks to a Node.js and Express API on Render. The API uses PostgreSQL on Neon, a Python FastAPI AI service, Cloudinary media storage, and integrations such as Moodle, Twilio, PayHere or Stripe and Google Sheets.',
+    'Smart Class Management System architecture: users use a React web app on Vercel, which talks to a Node.js and Express API on Render. The API uses PostgreSQL on Neon, a Python FastAPI AI service, and integrations with Moodle, PayHere and WhatsApp.',
     ({ box, link, line }) =>
-        box(170, 10, 300, 50, 'Users', ['Admin · Teacher · Student']) + link('M320 60V92') +
-        box(170, 92, 300, 72, 'React.js web app', ['Vite · Tailwind CSS · Chart.js', 'hosted on Vercel']) + link('M320 164V196', true) +
-        box(170, 196, 300, 72, 'Node.js / Express API', ['JWT · bcrypt · role-based access', 'hosted on Render']) +
-        line('M320 268V298') + line('M80 298H560') +
-        link('M80 298V328', true) + link('M240 298V328', true) + link('M400 298V328', true) + link('M560 298V328', true) +
-        box(10, 328, 140, 112, 'PostgreSQL', ['hosted on Neon']) +
-        box(170, 328, 140, 112, 'AI service', ['Python · FastAPI', 'YOLOv8 · OpenCV', 'dlib · MediaPipe']) +
-        box(330, 328, 140, 112, 'Cloudinary', ['media storage']) +
-        box(490, 328, 140, 112, 'Integrations', ['Moodle · Twilio', 'PayHere / Stripe', 'Google Sheets']));
+        box(170, 10, 300, 50, 'Users', ['Admin · Teacher · Student · Parent']) + link('M320 60V92') +
+        box(170, 92, 300, 72, 'React web app', ['Vite · Tailwind CSS', 'hosted on Vercel']) + link('M320 164V196', true) +
+        box(170, 196, 300, 72, 'Node.js / Express API', ['JWT · role-based access', 'hosted on Render']) +
+        line('M320 268V298') + line('M105 298H535') +
+        link('M105 298V328', true) + link('M320 298V328', true) + link('M535 298V328', true) +
+        box(10, 328, 190, 112, 'PostgreSQL', ['hosted on Neon']) +
+        box(225, 328, 190, 112, 'AI service', ['Python · FastAPI', 'YOLOv8 · OpenCV', 'dlib · MediaPipe']) +
+        box(440, 328, 190, 112, 'Integrations', ['Moodle LMS', 'PayHere payments', 'WhatsApp alerts']));
 
 const smartFlowSvg = archSvg(640, 330,
     'Layered attendance validation: students scan a QR code giving a scanned count, and a CCTV image is analysed by an AI model giving an estimated head count. The two counts are compared. If they match, attendance is accepted. If they differ, face verification runs.',
@@ -244,98 +249,141 @@ const smartFlowSvg = archSvg(640, 330,
         box(10, 240, 220, 70, 'Counts match', ['attendance is accepted']) +
         box(410, 240, 220, 70, 'Counts differ', ['face verification runs', '(dlib · MediaPipe)']));
 
-const rideSystemSvg = archSvg(640, 460,
-    'RideProfit architecture: on the driver phone an accessibility service reads a ride request from the PickMe or Uber app, a profit engine uses commission, fuel and running cost, and an overlay card shows a green, amber or red rating. History is kept in a Room database. The app syncs with a Node.js API on Vercel that uses PostgreSQL on Neon. A Next.js admin dashboard uses the same API. GitHub Actions runs the tests.',
-    ({ box, link, text, group }) =>
-        group(10, 10, 290, 440) + text(24, 34, "Driver's phone: Android app", 'arch-gt') + text(24, 52, 'Kotlin · Jetpack Compose', 'arch-gs') +
-        box(25, 68, 260, 50, 'PickMe / Uber driver app', ['ride request on screen']) + link('M155 118V146') +
-        box(25, 146, 260, 50, 'Accessibility Service', ['reads the fare and distance']) + link('M155 196V224') +
-        box(25, 224, 260, 60, 'Profit engine', ['commission · fuel · running cost', 'profit per km']) + link('M155 284V312') +
-        box(25, 312, 260, 50, 'Overlay card', ['green / amber / red rating']) + link('M155 362V390') +
-        box(25, 390, 260, 50, 'Room database', ['history · expenses · offline cache']) +
-        box(360, 30, 270, 66, 'Next.js admin dashboard', ['payments · drivers · analytics', 'hosted on Vercel']) + link('M495 96V146', true) +
-        box(360, 146, 270, 104, 'Node.js API', ['Express · TypeScript · Prisma', 'accounts (JWT) · Free / Pro plan', 'billing ledger · fuel prices', 'hosted on Vercel']) +
-        link('M495 250V300', true) + box(360, 300, 270, 56, 'PostgreSQL', ['hosted on Neon']) +
-        link('M300 198H360', true) + text(330, 188, 'sync') +
-        box(360, 390, 270, 60, 'GitHub Actions CI', ['169 unit tests · signed builds']));
-
-const osuthuruSvg = archSvg(640, 380,
-    'Osuthuru architecture: the browser or installed app talks to a PHP 8.3 web application on Apache. The application uses a MySQL 8 database, a Python FastAPI service for recommendations and sales forecasts with a PHP fallback, the PayHere and Stripe payment gateways, and the Gemini API and email. The Python service reads the database with a read-only user.',
-    ({ box, link, line, text }) =>
-        box(170, 10, 300, 50, 'Browser / installed app', ['PWA · English and Sinhala']) + link('M320 60V92', true) +
-        box(170, 92, 300, 72, 'PHP 8.3 + Apache', ['Bootstrap · vanilla JS · Chart.js', 'shop, admin and verify pages']) +
-        line('M320 164V196') + line('M80 196H560') +
-        link('M80 196V226', true) + link('M240 196V226', true) + link('M400 196V226', true) + link('M560 196V226', true) +
-        box(10, 226, 140, 96, 'MySQL 8', ['orders · stock', 'product batches']) +
-        box(170, 226, 140, 96, 'Python FastAPI', ['recommendations', 'sales forecast']) +
-        box(330, 226, 140, 96, 'Payments', ['PayHere', 'Stripe']) +
-        box(490, 226, 140, 96, 'Services', ['Gemini API', 'SMTP email']) +
-        link('M240 322V350H80V322') + text(160, 370, 'read-only database user'));
+const adminKitSvg = archSvg(640, 450,
+    'AdminKit architecture: a web interface with sign-in runs two engines. The People engine reads an HR CSV, shows a dry-run preview, and only after the preview is clean can Execute run the joiner, mover and leaver steps on Active Directory and the file server. The Server Health engine runs read-only checks and reports Green, Yellow or Red.',
+    ({ box, link, line }) =>
+        box(170, 10, 300, 56, 'Web interface', ['sign-in · on-screen guide']) +
+        line('M320 66V82') + line('M160 82H480') + link('M160 82V98') + link('M480 82V98') +
+        box(20, 98, 280, 70, 'People engine', ['Joiner · Mover · Leaver', 'driven by an HR CSV']) +
+        box(340, 98, 280, 70, 'Server Health engine', ['read-only checks']) +
+        link('M160 168V196') +
+        box(20, 196, 280, 56, 'Dry-run preview', ['shows exactly what would change']) + link('M160 252V278') +
+        box(20, 278, 280, 70, 'Execute', ['locked until the preview is clean', 'every step is logged']) + link('M160 348V376') +
+        box(20, 376, 280, 62, 'Active Directory + file server', ['accounts · groups · home folders']) +
+        link('M480 168V196') +
+        box(340, 196, 280, 70, 'Checks', ['disk · DNS and time · services', 'event logs · AD replication · backups']) + link('M480 266V296') +
+        box(340, 296, 280, 56, 'Report', ['Green / Yellow / Red']));
 
 /* ---------- Project data + modal ---------- */
 const projects = {
+    'adminkit': {
+        title: 'AdminKit',
+        meta: 'Personal Lab Project · PowerShell · Windows Server 2022 + Hyper-V',
+        overview: 'A PowerShell framework that automates the repetitive parts of managing Active Directory. It reads a CSV from HR and handles new joiners, movers and leavers safely, and it adds read-only server health checks. A web interface with sign-in lets a non-expert run everything from a browser. Built and tested end to end against a Windows Server 2022 domain in a Hyper-V lab.',
+        problem: 'Joiner, mover and leaver changes are repetitive. Done by hand they are slow, and one missed step (an account left enabled, a wrong group) becomes a security problem.',
+        approach: [
+            'A People engine reads an HR CSV and runs the joiner, mover and leaver steps against Active Directory and the file server.',
+            'A Server Health engine runs read-only checks and shows each one as Green, Yellow or Red.',
+            'A web interface with sign-in and an on-screen guide lets a non-expert run both engines from a browser.',
+            'Every change is previewed with a dry run first, and Execute stays locked until the preview is clean.'
+        ],
+        outcome: 'Open source (MIT) and covered by 50 automated tests, each fix deliberately broken to prove a test catches it. It is a lab project: it has not been tested on a production domain and should not be pointed at one without much more testing.',
+        features: [
+            'Joiners: creates the account in the right OU, adds the department groups, sets the manager, creates a restricted home folder and a welcome sheet with a temporary password',
+            'Movers: moves the person to the new department and swaps the old department groups for the new ones',
+            'Leavers: disables the account, removes access and archives the home folder (nothing is ever deleted)',
+            'Server health checks: disk space, DNS and time, services, event logs, AD replication and backups',
+            'Safety rules: protected accounts can never be touched, rows with a future start date wait, and a home folder is removed only after the archived copy is verified',
+            'Honest logging: a failure is never reported as a success'
+        ],
+        highlight: ['What I learned', 'The happy path was the easy part. The real work was what happens when a group add is denied halfway through, when a second user with the same name joins, and when the tool runs from a PC that is not on the domain.'],
+        stack: [
+            ['Automation', 'PowerShell'],
+            ['Lab environment', 'Windows Server 2022, Active Directory Domain Services, Hyper-V'],
+            ['Quality', '50 automated tests, dry-run-first design, audit logging'],
+            ['Licence', 'MIT (open source)']
+        ],
+        repo: 'AdminKit',
+        links: [['Source code on GitHub', 'https://github.com/Ishadhisl/AdminKit', 'bxl-github']],
+        diagrams: [{ title: 'How AdminKit works', svg: adminKitSvg }],
+        note: 'Lab project built and tested in Hyper-V. Not for production use without further testing.',
+        hideShots: true,
+        shotsDir: 'images/projects/adminkit',
+        shots: [],
+        captions: []
+    },
     'smart-class': {
         title: 'Smart Class Management System (SCMS)',
-        meta: 'Group Project · Uva Wellassa University',
+        meta: 'Group Project (team of 4) · Uva Wellassa University',
         contribution: [
             'Contributed to system architecture (UML diagrams and system design).',
             'Authored frontend specifications and project documentation.'
         ],
-        overview: 'Collaborated on an AI-powered class management system featuring QR attendance, CCTV headcount estimation, and face verification using React, Node.js/Express, PostgreSQL (Neon), FastAPI, and Docker/Render.',
+        overview: 'An AI-powered, full-stack web platform built for Thusitha Academy to digitise daily tuition-class operations and tackle proxy attendance. Attendance is checked in three layers: a live QR scan, an AI headcount from CCTV images, and face verification only when the two counts do not match.',
         features: [
-            'QR-based smart attendance',
-            'CCTV headcount estimation',
-            'Face verification for attendance validation',
-            'Role-based access and class management'
+            'Live QR attendance with session-specific codes',
+            'CCTV headcount with YOLOv8 and a dual face detector (dlib HOG + MediaPipe)',
+            'Conditional face verification (128-D dlib encodings) when the QR and AI counts differ',
+            'Student, teacher and parent portals with role-based access',
+            'Study area booking with countdowns, exam results and automated receipts',
+            'Moodle LMS integration (SSO and enrollment sync), PayHere payments and automated WhatsApp alerts'
         ],
+        highlight: ['Layered attendance validation', 'Instead of relying on QR scanning alone, the system compares the QR count with an AI headcount of the hall, and runs face verification only when they do not match.'],
         stack: [
-            ['Frontend', 'React'],
-            ['Backend', 'Node.js / Express, FastAPI'],
+            ['Frontend', 'React 19, Vite, Tailwind CSS 4'],
+            ['Backend', 'Node.js, Express.js (REST API, JWT, parameterized PostgreSQL queries)'],
             ['Database', 'PostgreSQL (Neon)'],
-            ['Deployment', 'Docker, Render']
+            ['AI microservice', 'Python, FastAPI, YOLOv8, OpenCV, dlib, MediaPipe'],
+            ['Integrations', 'Moodle LMS, PayHere, WhatsApp (Baileys)'],
+            ['Deployment', 'Vercel, Render, Docker']
         ],
         repo: 'Smart-Class-Management-System-IIT-Group-3',
-        links: [['Source code on GitHub', 'https://github.com/Ishadhisl/Smart-Class-Management-System-IIT-Group-3', 'bxl-github']],
+        links: [
+            ['Live demo', 'https://scms-frontend-lac.vercel.app', 'bx-link-external'],
+            ['Source code on GitHub', 'https://github.com/Ishadhisl/Smart-Class-Management-System-IIT-Group-3', 'bxl-github']
+        ],
+        diagrams: [
+            { title: 'System architecture', svg: smartSystemSvg },
+            { title: 'Layered attendance validation', svg: smartFlowSvg }
+        ],
+        note: 'The web app runs on free-tier hosting, so the heavy AI vision service is limited in the live demo. See the repository for the AI features.',
         shotsDir: 'images/projects/scms',
-        shots: ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg'],
+        shots: ['4.jpg', '2.jpg', '1.jpg', '8.jpg', '6.jpg', '5.jpg', '7.jpg', '3.jpg'],
         captions: [
-            'Smart Class Management System — Screen 1',
-            'Smart Class Management System — Screen 2',
-            'Smart Class Management System — Screen 3',
-            'Smart Class Management System — Screen 4',
-            'Smart Class Management System — Screen 5',
-            'Smart Class Management System — Screen 6',
-            'Smart Class Management System — Screen 7',
-            'Smart Class Management System — Screen 8'
+            'Public institute website (Sinhala)',
+            'Admin dashboard: students, users, income and quick actions',
+            'Student home: enrolled classes',
+            'QR attendance: live session QR with present / absent counts',
+            'AI attendance observation: CCTV upload and QR vs AI head-count mismatch alert',
+            'Student exams and results with grades',
+            'Learning materials (Moodle integration)',
+            'Online class fee payment (PayHere sandbox)'
         ]
     },
     'dodoo': {
         title: 'Dodoo',
-        meta: 'Solo Full-Stack Project · Cloud-Deployed',
-        overview: 'Built and deployed a pet-care platform using Next.js, TypeScript, PostgreSQL/Prisma, RBAC authentication, and S3-compatible storage (Supabase), containerized with Docker/Docker Compose and automated via GitHub Actions on Render/Neon.',
+        meta: 'Solo Full-Stack Project · Evolving MVP · Cloud-Deployed',
+        overview: 'A pet care platform that brings useful services together for pet owners across Sri Lanka. Owners can keep pet profiles and health records, get basic AI health guidance in English or Sinhala, browse moderator-reviewed adoption listings, find nearby care centers and shop for pet supplies with delivery to all 25 districts.',
         features: [
+            'Pet profiles and health records',
+            'Basic AI health guidance in English or Sinhala, with optional photos',
+            'Moderator-reviewed adoption listings and a care center finder',
+            'Pet supplies shop with cart and PayHere checkout (sandbox mode)',
             'Role-Based Access Control (RBAC) authentication',
-            'S3-compatible media storage via Supabase',
-            'Containerized with Docker and Docker Compose',
-            'Automated CI/CD pipeline via GitHub Actions on Render/Neon'
+            'Containerized with Docker and Docker Compose, with CI/CD through GitHub Actions on Render/Neon'
         ],
         stack: [
-            ['Frontend & Framework', 'Next.js, TypeScript'],
+            ['Frontend & Framework', 'Next.js, React, TypeScript'],
             ['Database & ORM', 'PostgreSQL (Neon), Prisma'],
-            ['Storage & Auth', 'Supabase (S3-compatible), RBAC'],
+            ['Auth & Validation', 'Better Auth, Zod, RBAC'],
+            ['Storage', 'Supabase (S3-compatible)'],
             ['DevOps & Deployment', 'Docker, Docker Compose, GitHub Actions, Render']
         ],
         repo: 'Dodoo',
-        links: [['Source code on GitHub', 'https://github.com/Ishadhisl/Dodoo', 'bxl-github']],
+        links: [
+            ['Live demo', 'https://dodoo-lvti.onrender.com', 'bx-link-external'],
+            ['Source code on GitHub', 'https://github.com/Ishadhisl/Dodoo', 'bxl-github']
+        ],
+        note: 'Dodoo is an evolving MVP. Payments currently use PayHere sandbox mode, so no real payments are taken.',
         shotsDir: 'images/projects/dodoo',
-        shots: ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg'],
+        shots: ['3.jpg', '2.jpg', '4.jpg', '1.jpg', '5.jpg', '6.jpg'],
         captions: [
-            'Dodoo — Overview 1',
-            'Dodoo — Overview 2',
-            'Dodoo — Overview 3',
-            'Dodoo — Overview 4',
-            'Dodoo — Overview 5',
-            'Dodoo — Overview 6'
+            'Home page: find care near you',
+            'Adoption listings',
+            'Ask Dodoo: basic AI health guidance in English or Sinhala',
+            'Articles and the pet supplies shop',
+            'Shopping cart',
+            'Checkout with PayHere (sandbox)'
         ]
     },
     'finpredict': {
@@ -356,6 +404,37 @@ const projects = {
         video: 'images/projects/finpredict/demo.mp4',
         videoPoster: 'images/projects/finpredict/cover.webp',
         shotsDir: 'images/projects/finpredict',
+        shots: [],
+        captions: []
+    },
+    'research': {
+        title: 'Explainable Cloud Task Failure Prediction',
+        meta: 'Final-Year Research Project (team of 4) · Uva Wellassa University · Proposal completed',
+        overview: 'A research proposal for an explainable framework that detects cloud task failures before they terminate and points to the resource behind each alert (CPU, memory, disk I/O or network), so administrators can see why a task is at risk. It is designed to be evaluated on historical Google Cluster trace data through a chronological streaming simulation.',
+        problem: 'Most cloud failure prediction is reactive: a failure is flagged only after the task has ended, and the model cannot explain what went wrong. The result is wasted computation, delayed workloads and SLA violations.',
+        approach: [
+            'Learn normal task behaviour from the Google Cluster Traces with OmniAnomaly, and compare it with other anomaly detectors.',
+            'Use SHAP to show which resource is driving each alert.',
+            'Evaluate on historical trace data through a chronological streaming simulation.'
+        ],
+        approachTitle: 'Planned Approach',
+        outcomeTitle: 'Status',
+        outcome: 'The proposal is complete. The research is still in progress, so no results are reported yet.',
+        features: [
+            'Early (pre-termination) detection of cloud task failures',
+            'Resource-level root cause attribution (CPU, memory, disk I/O, network)',
+            'Explainable alerts that administrators can act on'
+        ],
+        stack: [
+            ['Data', 'Google Cluster Traces'],
+            ['Detection', 'OmniAnomaly and other anomaly detectors for comparison'],
+            ['Explainability', 'SHAP'],
+            ['Lab', 'AI, Data Intelligence and Computational Analytics Laboratory, Department of Computer Science and Informatics']
+        ],
+        links: [],
+        note: 'Research in progress. Group work with three teammates under academic supervision.',
+        hideShots: true,
+        shotsDir: 'images/projects/research',
         shots: [],
         captions: []
     }
@@ -382,7 +461,7 @@ function openProject(id) {
         ? `<h4>${esc(t('m.shots'))}</h4><div class="gallery${p.portrait ? ' portrait' : ''}">${items.map((it, i) =>
             `<button type="button" class="gallery-item" data-i="${i}" title="${esc(it.caption)}" aria-label="Open screenshot: ${esc(it.caption)}"><img src="${esc(it.src)}" alt="${esc(it.caption)}" loading="lazy"></button>`).join('')}</div>`
         : '';
-    const shotsHtml = (videoHtml || galleryHtml) ? `${videoHtml}${galleryHtml}` : `<p class="modal-empty">${esc(t('m.noshots'))}</p>`;
+    const shotsHtml = (videoHtml || galleryHtml) ? `${videoHtml}${galleryHtml}` : (p.hideShots ? '' : `<p class="modal-empty">${esc(t('m.noshots'))}</p>`);
     modalContent.innerHTML = `
         <h3 id="modal-title">${esc(p.title)}</h3>
         <p class="project-meta">${esc(p.meta)}</p>
@@ -390,8 +469,8 @@ function openProject(id) {
         <div class="modal-shots" id="modal-shots">${shotsHtml}</div>
         ${p.problem ? `<div class="case-study">
             <h4>${esc(t('m.problem'))}</h4><p class="modal-text">${esc(p.problem)}</p>
-            <h4>${esc(t('m.approach'))}</h4>${list(p.approach)}
-            <h4>${esc(t('m.outcome'))}</h4><p class="modal-text">${esc(p.outcome)}</p>
+            <h4>${esc(p.approachTitle || t('m.approach'))}</h4>${list(p.approach)}
+            <h4>${esc(p.outcomeTitle || t('m.outcome'))}</h4><p class="modal-text">${esc(p.outcome)}</p>
         </div>` : ''}
         ${p.diagrams ? `<h4>Architecture</h4>${p.diagrams.map(d =>
             `<p class="arch-cap">${esc(d.title)}</p><div class="arch-wrap">${d.svg}</div>`).join('')}<p class="arch-hint">Swipe sideways to see the whole diagram.</p>` : ''}
@@ -468,7 +547,7 @@ if (syncedRepos.length) {
 
 /* ---------- Certificates ---------- */
 // The list lives in data/certificates.js (instructions at the top of that file).
-const certs = (window.CERTIFICATES || []).map(c => ({ ...c, base: c.file.slice(0, c.file.lastIndexOf('.')) }));
+const certs = (window.CERTIFICATES || []).map(c => ({ ...c, base: c.file ? c.file.slice(0, c.file.lastIndexOf('.')) : '' }));
 const certCountEl = $('#cert-count');
 if (certCountEl) certCountEl.dataset.target = certs.length;
 
@@ -479,7 +558,7 @@ let certsExpanded = false;
 
 certGrid.innerHTML = certs.map((c, i) => `
     <article class="cert-card has-img${i >= CERT_VISIBLE ? ' cert-extra' : ''}" data-i="${i}">
-        <button type="button" class="cert-thumb" aria-label="View certificate: ${esc(c.title)}"><i class='bx bx-award'></i><img src="images/certificates/thumbs/${esc(c.base)}.webp" alt="${esc(c.title)} certificate" width="600" height="424" loading="lazy" onerror="this.onerror=null;this.src='images/certificates/${esc(c.file)}'"></button>
+        <button type="button" class="cert-thumb" aria-label="${c.file ? 'View certificate' : 'Certificate'}: ${esc(c.title)}"><i class='bx bx-award'></i>${c.file ? `<img src="images/certificates/thumbs/${esc(c.base)}.webp" alt="${esc(c.title)} certificate" width="600" height="424" loading="lazy" onerror="this.onerror=null;this.src='images/certificates/${esc(c.file)}'">` : ''}</button>
         <div class="cert-body">
             <h3>${esc(c.title)}</h3>
             <p>${esc(c.issuer)}</p>
@@ -488,9 +567,14 @@ certGrid.innerHTML = certs.map((c, i) => `
     </article>`).join('');
 
 // The grid shows small WebP thumbnails (made automatically); the lightbox opens the full-size image.
-const certItems = certs.map(c => ({ src: `images/certificates/${c.file}`, caption: c.title }));
+// Certificates without an image yet (no "file") are shown as a card only; the lightbox lists the ones that have an image.
+const certWithImg = certs.filter(c => c.file);
+const certItems = certWithImg.map(c => ({ src: `images/certificates/${c.file}`, caption: c.title }));
 $$('.cert-card', certGrid).forEach(card => {
-    card.addEventListener('click', () => openLightbox(certItems, +card.dataset.i));
+    card.addEventListener('click', () => {
+        const idx = certWithImg.indexOf(certs[+card.dataset.i]);
+        if (idx >= 0) openLightbox(certItems, idx);
+    });
 });
 
 function updateCertToggle() {
@@ -620,19 +704,21 @@ const goTo = id => {
 };
 const openUrl = url => window.open(url, '_blank', 'noopener');
 // "?v=" makes browsers fetch the newest CV instead of an older cached copy (change it when the CV is updated)
-const CV_URL = 'cv/Ishadhi_Paranage_CV.pdf';
+const CV_URL = 'cv/Ishadhi_Paranage_CV.pdf?v=20261226';
 
 const paletteItems = [
     { group: 'Go to', label: 'Home', icon: 'bx-home', keys: 'top start hero intro', run: () => goTo('home') },
     { group: 'Go to', label: 'About', icon: 'bx-user', keys: 'me bio who', run: () => goTo('about') },
-    { group: 'Go to', label: 'Education and experience', icon: 'bx-book', keys: 'university degree internship leo club work', run: () => goTo('education') },
-    { group: 'Go to', label: 'Skills', icon: 'bx-code-alt', keys: 'technologies stack tools react node', run: () => goTo('skills') },
+    { group: 'Go to', label: 'Education and experience', icon: 'bx-book', keys: 'university degree internship work experience', run: () => goTo('education') },
+    { group: 'Go to', label: 'Skills', icon: 'bx-code-alt', keys: 'technologies stack tools azure windows server powershell python', run: () => goTo('skills') },
     { group: 'Go to', label: 'Projects', icon: 'bx-briefcase', keys: 'work portfolio apps', run: () => goTo('projects') },
     { group: 'Go to', label: 'Certificates', icon: 'bx-award', keys: 'courses certifications workshops', run: () => goTo('certificates') },
     { group: 'Go to', label: 'Contact', icon: 'bx-envelope', keys: 'form message hire reach', run: () => goTo('contact') },
-    { group: 'Projects', label: 'Smart Class Management System', icon: 'bx-qr-scan', keys: 'smart class attendance react ai thusitha', run: () => openProject('smart-class') },
-    { group: 'Projects', label: 'RideProfit', icon: 'bx-car', keys: 'ride profit android kotlin overlay pickme uber', run: () => openProject('rideprofit') },
-    { group: 'Projects', label: 'Osuthuru', icon: 'bx-server', keys: 'herbal ayurvedic shop ecommerce php mysql python', run: () => openProject('osuthuru') },
+    { group: 'Projects', label: 'AdminKit', icon: 'bx-terminal', keys: 'powershell active directory joiner mover leaver server health automation', run: () => openProject('adminkit') },
+    { group: 'Projects', label: 'Smart Class Management System', icon: 'bx-qr-scan', keys: 'smart class attendance react ai yolo qr', run: () => openProject('smart-class') },
+    { group: 'Projects', label: 'Dodoo', icon: 'bx-cloud', keys: 'pet care nextjs typescript prisma docker', run: () => openProject('dodoo') },
+    { group: 'Projects', label: 'Finpredict', icon: 'bx-line-chart', keys: 'credit limit machine learning flask scikit', run: () => openProject('finpredict') },
+    { group: 'Projects', label: 'Explainable Cloud Task Failure Prediction', icon: 'bx-bulb', keys: 'research cloud failure shap omnianomaly anomaly', run: () => openProject('research') },
     { group: 'Actions', label: 'View CV', icon: 'bx-book', keys: 'resume pdf open read', run: () => openUrl(CV_URL) },
     { group: 'Actions', label: 'Download CV', icon: 'bx-download', keys: 'resume pdf save', run: () => {
         const a = document.createElement('a');
